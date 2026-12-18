@@ -274,3 +274,54 @@ main#main > section:last-child {
     background: #1e1c1b !important;
   }
 }
+
+/* ---------- Menu page: header + sticky deck read as one solid bar ----------
+   Fixes menu text bleeding through the gap/rounded corners between the
+   floating nav panel and the chips/search deck on phones. */
+.menu-page .site-header .nav-panel {
+  border-radius: 0;
+  background: #fffdf9;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.menu-page .menu-sticky-deck {
+  top: var(--menu-nav-h, calc(var(--header-height) - 2px));
+  background: #fffdf9;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 6px 14px rgba(46, 44, 44, 0.06);
+}
+
+/* Active category: flat brand amber, no glow */
+.menu-page .menu-cat.is-active {
+  background: var(--color-amber);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.menu-page .menu-cat:hover {
+  transform: none;
+}
+
+/* "May be undercooked" marker: a plain asterisk, not an empty-looking box */
+.menu-badge--star {
+  border: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--color-amber-deep);
+}
+
+/* Featured rows: keep the amber rule, drop the tinted wash */
+.menu-item--featured {
+  background: transparent;
+}
+
+@media (max-width: 620px) {
+  /* Shorter sticky deck on phones: the static label is noise once stuck */
+  .menu-page .menu-results-meta:empty {
+    display: none;
+  }
+}

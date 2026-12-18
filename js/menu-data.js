@@ -136,7 +136,7 @@ window.BOTTOMZ_MENU = {
         {
           name: "Double Decker Burger",
           price: 18,
-          desc: "Two beef patties with cheddar, pulled pork BBQ, slaw, mayo, with fries.",
+          desc: "One beef patty with cheddar, pulled pork BBQ, slaw, mayo, with fries.",
           tags: ["undercooked"],
           featured: true,
         },

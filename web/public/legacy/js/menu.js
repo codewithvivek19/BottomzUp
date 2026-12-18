@@ -10,6 +10,17 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Pin the sticky chips/search deck flush under the real nav height so
+  // menu text never shows through a gap between header and deck.
+  const navPanel = document.querySelector('.site-header .nav-panel');
+  if (navPanel) {
+    const syncNavHeight = () => {
+      document.documentElement.style.setProperty('--menu-nav-h', navPanel.offsetHeight + 'px');
+    };
+    syncNavHeight();
+    if ('ResizeObserver' in window) new ResizeObserver(syncNavHeight).observe(navPanel);
+  }
+
   const els = {
     cats: document.getElementById('menuCats'),
     main: document.getElementById('menuMain'),
@@ -468,7 +479,7 @@
         const label = CAT_NAV.find((c) => c.id === activeCat)?.label || activeCat;
         els.meta.textContent = `Showing ${label}`;
       } else {
-        els.meta.textContent = 'Full menu · food & bar';
+        els.meta.textContent = '';
       }
     }
 

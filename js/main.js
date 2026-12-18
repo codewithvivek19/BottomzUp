@@ -285,7 +285,7 @@
     },
     {
       name: 'Double Decker Burger',
-      desc: 'Two patties, cheddar, pulled pork BBQ & slaw. No half measures.',
+      desc: 'One beef patty, cheddar, pulled pork BBQ & slaw.',
       price: 18,
       img: 'burger-double.jpg',
       heroImg: 'burger-double.jpg',
